@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antti Marine laivaovet – asennusohje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/antti-logo.svg" type="image/svg+xml">
+<script src="assets/gate.js"></script>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate" hidden>
+  <form autocomplete="off">
+    <img src="assets/antti-logo.svg" alt="Antti">
+    <h1>Antti Marine</h1>
+    <p>Laivaovien asennusohje on suojattu salasanalla.</p>
+    <input type="password" placeholder="Salasana" aria-label="Salasana" required>
+    <button class="btn" type="submit">Avaa</button>
+    <div class="err" role="alert"></div>
+  </form>
+</div>
+
+<header class="site-header">
+  <div class="topbar"><div class="inner">
+    <a class="hide-sm" href="https://www.antti.fi" target="_blank" rel="noopener">antti.fi <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h6v2H4v7h7V8h2v6H2z"/><path fill="currentColor" d="M9 1h6v6l-2.2-2.2-4.1 4.1-1.6-1.6 4.1-4.1z"/></svg></a>
+    <span class="langs"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><select id="topLang" aria-label="Kieli / Language">
+          <option value="fi">Suomi</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
+        </select></span>
+  </div></div>
+  <div class="mainbar"><div class="inner">
+    <a class="logo-link" href="index.html"><img class="logo" src="assets/antti-logo.svg" alt="Antti – etusivu"></a>
+    <nav aria-label="Päävalikko">
+      <a class="active" href="#top">Asennusohje</a>
+      <a class="chev" href="#kielet">Kieliversiot</a>
+      <a class="chev" href="#kielet">PDF-lataukset</a>
+      <a class="pill" href="https://www.antti.fi" target="_blank" rel="noopener">Antti Marine <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h6v2H4v7h7V8h2v6H2z"/><path fill="currentColor" d="M9 1h6v6l-2.2-2.2-4.1 4.1-1.6-1.6 4.1-4.1z"/></svg></a>
+    </nav>
+  </div></div>
+</header>
+
+<section class="tiles" aria-label="Kieliversiot">
+  <div class="inner">
+    <a class="tile" href="lukija.html?kieli=fi">Suomi <span>›</span></a>
+    <a class="tile" href="lukija.html?kieli=en">English <span>›</span></a>
+    <a class="tile" href="lukija.html?kieli=de">Deutsch <span>›</span></a>
+    <a class="tile" href="lukija.html?kieli=fr">Français <span>›</span></a>
+  </div>
+</section>
+
+<section class="hero" id="top">
+  <div class="diamond" aria-hidden="true"></div>
+  <div class="inner">
+    <div>
+      <h1 class="barhead">Antti Marine laivaovet</h1>
+      <p class="lead">Asennus-, puhdistus- ja huolto-ohje</p>
+      <p class="desc">Valitse kieli ja selaa ohjetta suoraan selaimessa tai lataa se PDF-tiedostona.
+      <br><span lang="en">Choose a language to read the manual online or download it as a PDF.</span></p>
+      <p class="cta"><a class="btn" href="lukija.html?kieli=fi">Selaa ohjetta</a> <a class="btn ghost" href="#kielet">Kieliversiot</a></p>
+    </div>
+    <div class="hero-book" id="heroBook">
+      <div class="book-area"><div id="miniBook"></div></div>
+      <span class="hint" id="bookHint">Avaa klikkaamalla ›</span>
+      <button class="book-close" id="bookClose" type="button" hidden>Sulje ✕</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kielet">
+  <h2 class="barhead">Kieliversiot</h2>
+  <p class="sub">Languages · Sprachen · Langues</p>
+  <div class="cards">
+    <article class="card">
+      <a class="thumb" href="lukija.html?kieli=fi"><img src="sivut/fi/kansi.jpg" alt="Suomi – kansi" loading="lazy"></a>
+      <div class="body">
+        <span class="lang">Suomi</span>
+        <h3>Laivaovet – asennusohje</h3>
+        <div class="actions">
+          <a class="btn" href="lukija.html?kieli=fi">Selaa</a>
+          <a class="btn ghost" href="pdf/Antti_Marine_Asennusohje_FI.pdf" download>PDF</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb" href="lukija.html?kieli=en"><img src="sivut/en/kansi.jpg" alt="English – cover" loading="lazy"></a>
+      <div class="body">
+        <span class="lang">English</span>
+        <h3>Ship doors – installation instructions</h3>
+        <div class="actions">
+          <a class="btn" href="lukija.html?kieli=en">Read</a>
+          <a class="btn ghost" href="pdf/Antti_Marine_Asennusohje_EN.pdf" download>PDF</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb" href="lukija.html?kieli=de"><img src="sivut/de/kansi.jpg" alt="Deutsch – Titelseite" loading="lazy"></a>
+      <div class="body">
+        <span class="lang">Deutsch</span>
+        <h3>Schiffstüren – Montageanleitung</h3>
+        <div class="actions">
+          <a class="btn" href="lukija.html?kieli=de">Lesen</a>
+          <a class="btn ghost" href="pdf/Antti_Marine_Asennusohje_DE.pdf" download>PDF</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb" href="lukija.html?kieli=fr"><img src="sivut/fr/kansi.jpg" alt="Français – couverture" loading="lazy"></a>
+      <div class="body">
+        <span class="lang">Français</span>
+        <h3>Portes de navire – instructions d’installation</h3>
+        <div class="actions">
+          <a class="btn" href="lukija.html?kieli=fr">Lire</a>
+          <a class="btn ghost" href="pdf/Antti_Marine_Asennusohje_FR.pdf" download>PDF</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <strong>Antti-Teollisuus Oy</strong>
+    <span>Koskentie 89, 25340 Kanunki (Salo)</span>
+    <span class="spacer"><a href="https://www.antti.fi" target="_blank" rel="noopener">www.antti.fi</a></span>
+  </div>
+</footer>
+<script>
+document.getElementById("topLang").onchange = function () { location.href = "lukija.html?kieli=" + this.value; };
+</script>
+<script src="lib/page-flip.browser.js"></script>
+<script>
+(function () {
+  var N = 27, built = false;
+  function build() {
+    if (built) return; built = true;
+    var host = document.getElementById("miniBook");
+    for (var i = 1; i <= N; i++) {
+      var dv = document.createElement("div"); dv.className = "page";
+      if (i === 1 || i === N) dv.setAttribute("data-density", "hard");
+      var im = document.createElement("img"); im.src = "sivut/fi/pieni/sivu-" + (i < 10 ? "0" : "") + i + ".jpg";
+      im.alt = "Sivu " + i; im.draggable = false; if (i > 3) im.loading = "lazy"; dv.appendChild(im); host.appendChild(dv);
+    }
+    var book = new St.PageFlip(host, {
+      width: 270, height: 382, size: "stretch", minWidth: 140, maxWidth: 270, minHeight: 198, maxHeight: 382,
+      showCover: true, usePortrait: true, maxShadowOpacity: 0.4, flippingTime: 700, mobileScrollSupport: false,
+      showPageCorners: true, disableFlipByClick: false
+    });
+    book.loadFromHTML(host.querySelectorAll(".page"));
+    var hint = document.getElementById("bookHint"), close = document.getElementById("bookClose"), wrap = document.getElementById("heroBook");
+    function state() { var open = book.getCurrentPageIndex() > 0; close.hidden = !open; hint.hidden = open; wrap.classList.toggle("is-open", open); }
+    book.on("flip", state); book.on("init", state);
+    close.onclick = function () { book.flip(0); };
+  }
+  if (window.amIsUnlocked && window.amIsUnlocked()) document.addEventListener("DOMContentLoaded", build);
+  else document.addEventListener("am-unlocked", build, { once: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="103" height="71" viewBox="0 0 103 71">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M40 497.276H143V568.276H40Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M0 0H419.528V595.276H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M0 0H419.528V595.276H0Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M0 0H419.528V595.276H0Z"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M0 0H419.528V595.276H0Z"/>
+</clipPath>
+<path id="font_6_3" d=""/>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,2.519699,524.1011)" stroke-width=".67" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M0 0H348.661"/>
+</g>
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,105.133899,20.89392)" stroke-width=".67" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M0 0H246.047"/>
+</g>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,20.679902,2.1140748)" d="M0 0-18.132-18.132 30.44-66.708 79.011-18.132 60.88 0Z" fill="#e2001a"/>
+<path transform="matrix(1,0,0,-1,75.5089,17.3479)" d="M0 0H-4.815L-4.811-21.998H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,75.5089,10.338623)" d="M0 0H-48.778V-4.797H-19.977V-29.008H-15.184L-15.159-4.836H-12.328V-29.008H-7.543V-4.797H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,53.1958,17.3479)" d="M0 0H-12.08V-21.998H-7.333V-4.055H-4.78V-21.998H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,-40,568.276)" d="M73.838 533.34H71.369998V537.909H73.838ZM78.74 528.93V550.928H66.73V544.504H71.37V546.873H73.838V542.036H66.73V528.93Z" fill="#ffffff"/>
+</g>
+<use data-text=" " xlink:href="#font_6_3" transform="matrix(8.04,0,0,-8.04,181.03986,536.1349)"/>
+</g>
+</g>
+</svg>

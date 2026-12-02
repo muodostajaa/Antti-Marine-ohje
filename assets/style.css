@@ -1,0 +1,153 @@
+/* Antti Marine – asennusohjesivusto
+   Brändivärit: Antti Brand Book (Antti Punainen PMS 2035 C, musta, valkoinen, metallipinta) */
+:root {
+  --red: #D6001C;
+  --red-dark: #BD001A;
+  --black: #000000;
+  --white: #FFFFFF;
+  --grey: #6D6E71;
+  --metal: #E0E0E0;
+  --metal-light: #F2F2F2;
+  --dark: #1E1F21;
+  --font-head: "Barlow", "Quatro", Arial, Helvetica, sans-serif;
+  --font-body: "Barlow", Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { overflow-x: hidden; font-family: var(--font-body); color: var(--black); background: var(--white); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+img { max-width: 100%; }
+
+/* Ylätunniste */
+/* antti.fi-tyylinen yläpalkki: ohut punainen palkki + musta navigaatiopalkki, logo roikkuu palkin alle */
+.site-header { position: sticky; top: 0; z-index: 20; font-family: var(--font-head); }
+.topbar { background: var(--red); color: var(--white); font-size: 14px; font-weight: 700; }
+.topbar .inner { max-width: 1180px; margin: 0 auto; padding: 0 16px; height: 26px; display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+.topbar a { color: var(--white); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.topbar a:hover { text-decoration: underline; }
+.topbar .langs { display: inline-flex; align-items: center; gap: 6px; }
+.topbar .langs svg { width: 15px; height: 15px; }
+.topbar select { font: 700 14px var(--font-head); color: var(--white); background: transparent; border: 0; padding: 0 2px; cursor: pointer; }
+.topbar select option { color: var(--black); }
+.mainbar { background: var(--black); color: var(--white); }
+.mainbar .inner { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 16px 0 210px; height: 80px; display: flex; align-items: center; gap: 30px; }
+.mainbar .logo-link { position: absolute; left: 16px; top: 0; display: block; line-height: 0; }
+.mainbar .logo { display: block; width: 162px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.mainbar nav { display: flex; align-items: center; align-self: stretch; gap: 30px; margin-left: auto; }
+.mainbar nav a { color: var(--white); text-decoration: none; font-weight: 700; font-size: 17px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.mainbar nav a:not(.pill) { align-self: stretch; border-bottom: 4px solid transparent; border-top: 4px solid transparent; }
+.mainbar nav a.active { border-bottom-color: var(--red); }
+.mainbar nav a.chev::after { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
+.mainbar nav a:hover { color: #ffd6db; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--black) !important; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.pill:hover { background: #f1f1f1; color: var(--black) !important; }
+.ext { width: 15px; height: 15px; flex: none; }
+.pill .ext { color: var(--red); }
+
+/* Linkkilaatat (harmaa palkki) */
+.tiles { background: var(--metal-light); }
+.tiles .inner { max-width: 1180px; margin: 0 auto; padding: 48px 16px 40px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tile { background: var(--white); color: var(--black); text-decoration: none; text-align: center; font-family: var(--font-head); font-weight: 700; font-size: 17px; padding: 13px 10px; transition: box-shadow .15s; }
+.tile span { color: var(--red); font-weight: 800; }
+.tile:hover { box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+
+/* Hero: punainen pystypalkki-otsikko + timanttikuvio */
+.hero { position: relative; background: var(--white); overflow: hidden; }
+.hero .diamond { position: absolute; top: 0; right: 0; bottom: 0; width: 34%; background: var(--red); clip-path: polygon(55% 0, 100% 0, 100% 100%, 58% 100%, 0 50%); }
+.hero .inner { position: relative; max-width: 1180px; margin: 0 auto; padding: 72px 16px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 32px; align-items: center; }
+.barhead { border-left: 10px solid var(--red); padding: 4px 0 4px 22px; font-family: var(--font-head); font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: .005em; }
+.hero h1.barhead { font-size: clamp(34px, 4.6vw, 54px); margin: 0 0 22px; }
+.hero .lead { font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; margin: 0 0 12px 32px; }
+.hero p.desc { max-width: 560px; color: #222; margin: 0 0 24px 32px; }
+.hero .cta { margin: 0 0 0 32px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .cover { position: relative; display: block; justify-self: center; width: min(300px, 85%); box-shadow: 0 20px 44px rgba(0,0,0,.28); transform: rotate(-3deg); background: var(--white); cursor: pointer; transition: transform .3s ease, box-shadow .3s ease; text-decoration: none; }
+.hero .cover:hover, .hero .cover:focus-visible { transform: rotate(0deg) scale(1.04); box-shadow: 0 28px 56px rgba(0,0,0,.35); }
+.hero .cover .open { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--red); color: var(--white); font: 700 15px var(--font-head); padding: 10px 20px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.25); opacity: .95; transition: opacity .2s; }
+.hero .cover:hover .open { opacity: 1; }
+.hero .cover img { display: block; width: 100%; }
+
+/* Kieliversiot */
+.section { max-width: 1180px; margin: 0 auto; padding: 56px 16px; }
+.section h2 { font-size: 32px; margin: 0 0 8px; }
+.section .sub { color: var(--grey); margin: 0 0 28px 32px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card { border: 1px solid var(--metal); background: var(--white); display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 10px 28px rgba(0,0,0,.12); transform: translateY(-2px); }
+.card .thumb { display: block; background: var(--metal-light); padding: 18px 18px 0; border-bottom: 4px solid var(--red); }
+.card .thumb img { display: block; width: 100%; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card .lang { font-family: var(--font-head); font-weight: 800; letter-spacing: .2em; font-size: 12px; color: var(--red); text-transform: uppercase; }
+.card h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 0 0 12px; }
+.card .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 600 15px/1 var(--font-body); padding: 12px 22px; border-radius: 999px; border: 2px solid var(--red); background: var(--red); color: var(--white); text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.btn.ghost { background: transparent; color: var(--black); border-color: var(--metal); }
+.btn.ghost:hover { border-color: var(--black); }
+
+/* Alatunniste */
+.site-footer { background: var(--black); color: #cfd0d2; font-size: 14px; }
+.site-footer .inner { max-width: 1180px; margin: 0 auto; padding: 28px 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.site-footer strong { color: var(--white); font-family: var(--font-head); letter-spacing: .05em; }
+.site-footer a { color: var(--white); }
+.site-footer .spacer { margin-left: auto; }
+
+/* Salasana */
+.gate { position: fixed; inset: 0; z-index: 100; background: var(--metal-light); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.gate[hidden] { display: none; }
+.gate form { background: var(--white); width: min(400px, 100%); padding: 32px 28px; border-top: 6px solid var(--red); box-shadow: 0 18px 50px rgba(0,0,0,.15); text-align: center; }
+.gate img { width: 96px; margin-bottom: 12px; }
+.gate h1 { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; font-size: 22px; margin: 0 0 4px; }
+.gate p { color: var(--grey); margin: 0 0 20px; font-size: 15px; }
+.gate input { width: 100%; font: 16px var(--font-body); padding: 12px 14px; border: 2px solid var(--metal); margin-bottom: 12px; }
+.gate input:focus { outline: none; border-color: var(--red); }
+.gate .btn { width: 100%; }
+.gate .err { color: var(--red); font-weight: 600; min-height: 1.5em; margin: 10px 0 0; }
+body.locked > :not(.gate) { visibility: hidden; }
+
+/* Lukija */
+.reader { background: var(--dark); color: var(--white); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.reader .site-header { position: static; }
+.reader .toolbar { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.reader .toolbar .ttl { font-weight: 700; font-size: 17px; margin-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reader .toolbar .pill { padding: 8px 16px; font-size: 15px; border: 0; cursor: pointer; }
+.reader main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 44px 16px 12px; min-height: 0; }
+.reader #wrap { width: min(calc(100vw - 32px), calc((100vh - 230px) * 1.4141)); }
+.reader #book .page { background: var(--white); overflow: hidden; }
+.reader #book .page img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.reader .nav { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 16px 16px; }
+.reader .nav button { font: 600 14px var(--font-body); color: var(--white); background: transparent; border: 1px solid #55575a; padding: 8px 14px; cursor: pointer; }
+.reader .nav button:hover:not(:disabled) { border-color: var(--red); }
+.reader .nav button:disabled { opacity: .35; cursor: default; }
+.reader #count { min-width: 120px; text-align: center; color: #a7a9ac; font-size: 14px; }
+
+/* Hero: esite avautuu paikallaan (klikkaus kääntää sivun, Sulje palauttaa kanteen) */
+.hero-book { position: relative; width: 100%; max-width: 540px; justify-self: end; }
+.hero-book .book-area { filter: drop-shadow(0 18px 30px rgba(0,0,0,.28)); }
+.hero-book #miniBook .page { background: var(--white); overflow: hidden; cursor: pointer; }
+.hero-book #miniBook .page img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.hero-book .hint { position: absolute; left: 75%; bottom: 20px; transform: translateX(-50%); background: var(--red); color: var(--white); font: 700 15px var(--font-head); padding: 10px 20px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.25); pointer-events: none; }
+.hero-book .book-close { position: absolute; right: 0; top: -46px; font: 700 15px var(--font-head); color: var(--black); background: var(--white); border: 2px solid var(--black); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.hero-book .book-close:hover { background: var(--black); color: var(--white); }
+.hero-book .hint[hidden], .hero-book .book-close[hidden] { display: none; }
+@media (max-width: 960px) { .hero-book { justify-self: center; margin-top: 50px; } }
+/* Zoom */
+.ico { width: 18px; height: 18px; vertical-align: -3px; }
+.reader .nav button .ico { width: 15px; height: 15px; margin-right: 2px; }
+.zoom { position: fixed; inset: 0; z-index: 90; background: rgba(20,20,22,.97); display: flex; flex-direction: column; }
+.zoom[hidden] { display: none; }
+.zoom-stage { position: relative; flex: 1; overflow: hidden; cursor: grab; touch-action: none; }
+.zoom-stage.drag { cursor: grabbing; }
+.zoom-stage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+.zoom-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 10px 16px; background: var(--black); border-top: 4px solid var(--red); color: var(--white); font: 600 14px var(--font-body); }
+.zoom-bar button { font: 700 16px var(--font-head); min-width: 40px; height: 38px; padding: 0 12px; color: var(--white); background: transparent; border: 1px solid #55575a; border-radius: 999px; cursor: pointer; }
+.zoom-bar button:hover:not(:disabled) { border-color: var(--red); }
+.zoom-bar button:disabled { opacity: .35; cursor: default; }
+.zoom-bar .zclose { background: var(--red); border-color: var(--red); }
+.zoom-bar .sep { width: 1px; height: 24px; background: #444; margin: 0 6px; }
+.zoom-bar #zPct, .zoom-bar #zPage { min-width: 70px; text-align: center; color: #cfd0d2; }
+.zoom-tip { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(0,0,0,.75); color: #ddd; font-size: 13px; padding: 6px 14px; border-radius: 999px; pointer-events: none; text-align: center; max-width: calc(100% - 32px); animation: zfade 6s forwards; }
+@keyframes zfade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 560px) { .zoom-bar .sep, .zoom-bar #zPct { display: none; } .zoom-bar { gap: 6px; } }
+@media (max-width: 1020px) { .mainbar nav a:not(.pill) { display: none; } }
+@media (max-width: 960px) { .hero .diamond { width: 60%; opacity: .95; top: auto; height: 380px; } .tiles .inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero .inner { grid-template-columns: minmax(0, 1fr); } .hero .cover { width: min(240px, 70%); } }
+@media (max-width: 560px) { .mainbar .inner { height: 60px; padding-left: 130px; } .mainbar .logo { width: 104px; } .pill { font-size: 14px; padding: 8px 13px; } .topbar .hide-sm, .reader .toolbar .ttl { display: none; } .reader main { padding-top: 30px; } .cards { grid-template-columns: minmax(0, 1fr); } .card .thumb { display: flex; justify-content: center; } .card .thumb img { width: 55%; } .reader .toolbar .hide-sm { display: none; } .hero .inner { padding: 36px 16px 56px; } }

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antti Marine – asennusohje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/antti-logo.svg" type="image/svg+xml">
+<script src="assets/gate.js"></script>
+</head>
+<body class="reader locked">
+
+<div class="gate" id="gate" hidden>
+  <form autocomplete="off">
+    <img src="assets/antti-logo.svg" alt="Antti">
+    <h1>Antti Marine</h1>
+    <p>Laivaovien asennusohje on suojattu salasanalla.</p>
+    <input type="password" placeholder="Salasana" aria-label="Salasana" required>
+    <button class="btn" type="submit">Avaa</button>
+    <div class="err" role="alert"></div>
+  </form>
+</div>
+
+<header class="site-header">
+  <div class="topbar"><div class="inner">
+    <a class="hide-sm" href="https://www.antti.fi" target="_blank" rel="noopener">antti.fi <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h6v2H4v7h7V8h2v6H2z"/><path fill="currentColor" d="M9 1h6v6l-2.2-2.2-4.1 4.1-1.6-1.6 4.1-4.1z"/></svg></a>
+    <span class="langs"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><select id="lang" aria-label="Kieli / Language">
+          <option value="fi">Suomi</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
+        </select></span>
+  </div></div>
+  <div class="mainbar"><div class="inner">
+    <a class="logo-link" href="index.html"><img class="logo" src="assets/antti-logo.svg" alt="Antti – etusivu"></a>
+    <div class="toolbar">
+      <span class="ttl" id="ttl"></span>
+      <a class="pill" id="pdf" href="#" download>PDF <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h6v2H4v7h7V8h2v6H2z"/><path fill="currentColor" d="M9 1h6v6l-2.2-2.2-4.1 4.1-1.6-1.6 4.1-4.1z"/></svg></a>
+      <button class="pill" id="zoomBtn" type="button" title="Zoomaa (Z)"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8.5 5.8v5.4M5.8 8.5h5.4" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button class="pill hide-sm" id="fs" type="button" title="Koko näyttö">⛶</button>
+    </div>
+  </div></div>
+</header>
+
+<main><div id="wrap"><div id="book"></div></div></main>
+
+<div class="nav">
+  <button id="first" type="button" aria-label="«">«</button>
+  <button id="prev" type="button">‹</button>
+  <span id="count"></span>
+  <button id="next" type="button">›</button>
+  <button id="zoomBtn2" type="button"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8.5 5.8v5.4M5.8 8.5h5.4" stroke="currentColor" stroke-width="1.8"/></svg> <span id="zoomLbl">Zoomaa</span></button>
+  <button id="last" type="button" aria-label="»">»</button>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoom">
+  <div class="zoom-stage" id="zStage"><img id="zImg" alt="" draggable="false"></div>
+  <div class="zoom-bar">
+    <button type="button" id="zPrev" aria-label="Edellinen sivu">&lsaquo;</button>
+    <span id="zPage"></span>
+    <button type="button" id="zNext" aria-label="Seuraava sivu">&rsaquo;</button>
+    <span class="sep"></span>
+    <button type="button" id="zOut" aria-label="Loitonna">&minus;</button>
+    <span id="zPct">100 %</span>
+    <button type="button" id="zIn" aria-label="L&auml;henn&auml;">+</button>
+    <button type="button" id="zFit">Sovita</button>
+    <span class="sep"></span>
+    <button type="button" id="zClose" class="zclose" aria-label="Sulje">&#10005;</button>
+  </div>
+  <div class="zoom-tip" id="zTip"></div>
+</div>
+
+<script src="lib/page-flip.browser.js"></script>
+<script>
+(function () {
+  var N = 27;
+  var UI = {
+    fi: { zoom: "Zoomaa", fit: "Sovita", tip: "Rullaa tai nipistä zoomataksesi, vedä siirtääksesi, tuplaklikkaa lähentääksesi. Esc sulkee.", page: "Sivu", pages: "Sivut", prev: "‹ Edellinen", next: "Seuraava ›", title: "Laivaovet – asennusohje" },
+    en: { zoom: "Zoom", fit: "Fit", tip: "Scroll or pinch to zoom, drag to pan, double-click to zoom in. Esc closes.", page: "Page", pages: "Pages", prev: "‹ Previous", next: "Next ›", title: "Ship doors – installation instructions" },
+    de: { zoom: "Zoom", fit: "Einpassen", tip: "Zum Zoomen scrollen oder mit zwei Fingern ziehen, zum Verschieben ziehen, Doppelklick vergrößert. Esc schließt.", page: "Seite", pages: "Seiten", prev: "‹ Zurück", next: "Weiter ›", title: "Schiffstüren – Montageanleitung" },
+    fr: { zoom: "Zoom", fit: "Ajuster", tip: "Faites défiler ou pincez pour zoomer, glissez pour déplacer, double-cliquez pour agrandir. Échap ferme.", page: "Page", pages: "Pages", prev: "‹ Précédent", next: "Suivant ›", title: "Portes de navire – instructions d’installation" }
+  };
+  var q = /[?&]kieli=(fi|en|de|fr)/.exec(location.search), L = q ? q[1] : "fi", T = UI[L];
+  document.documentElement.lang = L;
+  document.title = "Antti Marine – " + T.title;
+  document.getElementById("ttl").textContent = T.title;
+  document.getElementById("lang").value = L;
+  document.getElementById("pdf").href = "pdf/Antti_Marine_Asennusohje_" + L.toUpperCase() + ".pdf";
+  document.getElementById("prev").textContent = T.prev;
+  document.getElementById("next").textContent = T.next;
+  document.getElementById("zoomLbl").textContent = T.zoom;
+  document.getElementById("zFit").textContent = T.fit;
+  document.getElementById("zTip").textContent = T.tip;
+  document.getElementById("lang").onchange = function () { location.href = "lukija.html?kieli=" + this.value + location.hash; };
+
+  function start() {
+    var host = document.getElementById("book");
+    for (var i = 1; i <= N; i++) {
+      var dv = document.createElement("div"); dv.className = "page";
+      if (i === 1 || i === N) dv.setAttribute("data-density", "hard");
+      var im = document.createElement("img"); im.src = "sivut/" + L + "/sivu-" + (i < 10 ? "0" : "") + i + ".jpg";
+      im.alt = T.page + " " + i; im.draggable = false; dv.appendChild(im); host.appendChild(dv);
+    }
+    var book = new St.PageFlip(host, {
+      width: 550, height: 778, size: "stretch", minWidth: 240, maxWidth: 1100, minHeight: 340, maxHeight: 1556,
+      showCover: true, usePortrait: true, maxShadowOpacity: 0.45, flippingTime: 800, mobileScrollSupport: false, autoSize: true
+    });
+    book.loadFromHTML(host.querySelectorAll(".page"));
+    var count = document.getElementById("count"), bp = document.getElementById("prev"), bn = document.getElementById("next"),
+        bf = document.getElementById("first"), bl = document.getElementById("last");
+    function upd() {
+      var i = book.getCurrentPageIndex(), land = book.getOrientation() === "landscape", txt;
+      if (land && i > 0 && i < N - 1) { var a = i % 2 ? i : i - 1; txt = T.pages + " " + (a + 1) + "–" + Math.min(a + 2, N) + " / " + N; }
+      else txt = T.page + " " + (i + 1) + " / " + N;
+      count.textContent = txt;
+      bp.disabled = bf.disabled = i === 0;
+      bn.disabled = bl.disabled = i >= N - 1;
+      history.replaceState(null, "", "#sivu=" + (i + 1));
+    }
+    book.on("flip", upd); book.on("changeOrientation", upd);
+    book.on("init", function () { var m = /sivu=(\d+)/.exec(location.hash); if (m && +m[1] > 1) book.turnToPage(Math.min(N, +m[1]) - 1); upd(); });
+    bp.onclick = function () { book.flipPrev(); };
+    bn.onclick = function () { book.flipNext(); };
+    bf.onclick = function () { book.turnToPage(0); upd(); };
+    bl.onclick = function () { book.turnToPage(N - 1); upd(); };
+    /* ---- Zoom ---- */
+    var Z = { el: document.getElementById("zoom"), st: document.getElementById("zStage"), img: document.getElementById("zImg"),
+              s: 1, fit: 1, x: 0, y: 0, p: 0, open: false };
+    function zsrc(i) { return "sivut/" + L + "/iso/sivu-" + (i < 9 ? "0" : "") + (i + 1) + ".jpg"; }
+    function zapply() {
+      Z.img.style.transform = "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.s + ")";
+      document.getElementById("zPct").textContent = Math.round(Z.s / Z.fit * 100) + " %";
+      document.getElementById("zPage").textContent = T.page + " " + (Z.p + 1) + " / " + N;
+      document.getElementById("zPrev").disabled = Z.p === 0;
+      document.getElementById("zNext").disabled = Z.p === N - 1;
+    }
+    function zclamp() {
+      var W = Z.st.clientWidth, H = Z.st.clientHeight, w = Z.img.naturalWidth * Z.s, h = Z.img.naturalHeight * Z.s;
+      Z.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, Z.x));
+      Z.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, Z.y));
+    }
+    function zfit() {
+      var W = Z.st.clientWidth, H = Z.st.clientHeight;
+      if (!Z.img.naturalWidth) return;
+      Z.fit = Math.min(W / Z.img.naturalWidth, H / Z.img.naturalHeight) * 0.96;
+      Z.s = Z.fit; Z.x = 0; Z.y = 0; zclamp(); zapply();
+    }
+    function zto(ns, cx, cy) {
+      ns = Math.max(Z.fit, Math.min(Z.fit * 6, ns));
+      if (cx == null) { cx = Z.st.clientWidth / 2; cy = Z.st.clientHeight / 2; }
+      Z.x = cx - (cx - Z.x) * ns / Z.s; Z.y = cy - (cy - Z.y) * ns / Z.s; Z.s = ns; zclamp(); zapply();
+    }
+    function zload(i) { Z.p = i; Z.img.onload = zfit; Z.img.src = zsrc(i); Z.img.alt = T.page + " " + (i + 1); zapply(); }
+    function zopen() {
+      var i = book.getCurrentPageIndex();
+      if (book.getOrientation() === "landscape" && i > 0 && i < N - 1) i = i % 2 ? i : i - 1;
+      Z.el.hidden = false; Z.open = true; zload(i);
+      var tip = document.getElementById("zTip"); tip.style.animation = "none"; void tip.offsetWidth; tip.style.animation = "";
+      document.getElementById("zClose").focus();
+    }
+    function zclose() {
+      Z.el.hidden = true; Z.open = false;
+      if (Z.p !== book.getCurrentPageIndex()) { book.turnToPage(Z.p); upd(); }
+    }
+    document.getElementById("zoomBtn").onclick = zopen;
+    document.getElementById("zoomBtn2").onclick = zopen;
+    document.getElementById("zClose").onclick = zclose;
+    document.getElementById("zIn").onclick = function () { zto(Z.s * 1.4); };
+    document.getElementById("zOut").onclick = function () { zto(Z.s / 1.4); };
+    document.getElementById("zFit").onclick = zfit;
+    document.getElementById("zPrev").onclick = function () { if (Z.p > 0) zload(Z.p - 1); };
+    document.getElementById("zNext").onclick = function () { if (Z.p < N - 1) zload(Z.p + 1); };
+    window.addEventListener("resize", function () { if (Z.open) zfit(); });
+    Z.st.addEventListener("wheel", function (e) {
+      e.preventDefault(); var r = Z.st.getBoundingClientRect();
+      zto(Z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    Z.st.addEventListener("dblclick", function (e) {
+      var r = Z.st.getBoundingClientRect();
+      if (Z.s > Z.fit * 1.05) zfit(); else zto(Z.fit * 2.5, e.clientX - r.left, e.clientY - r.top);
+    });
+    var pts = {}, last = null, pinch = null;
+    Z.st.addEventListener("pointerdown", function (e) {
+      Z.st.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      last = { x: e.clientX, y: e.clientY }; Z.st.classList.add("drag");
+    });
+    Z.st.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var k = Object.keys(pts), r = Z.st.getBoundingClientRect();
+      if (k.length === 2) {
+        var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+        var cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top;
+        if (pinch) zto(Z.s * d / pinch, cx, cy);
+        pinch = d; return;
+      }
+      if (last) { Z.x += e.clientX - last.x; Z.y += e.clientY - last.y; last = { x: e.clientX, y: e.clientY }; zclamp(); zapply(); }
+    });
+    function pend(e) {
+      delete pts[e.pointerId]; pinch = null;
+      var k = Object.keys(pts); last = k.length ? pts[k[0]] : null;
+      if (!k.length) Z.st.classList.remove("drag");
+    }
+    Z.st.addEventListener("pointerup", pend);
+    Z.st.addEventListener("pointercancel", pend);
+    window.amZoom = { open: zopen, to: zto, get: function () { return Z; } };
+
+    document.addEventListener("keydown", function (e) {
+      if (Z.open) {
+        if (e.key === "Escape") zclose();
+        else if (e.key === "+" || e.key === "=") zto(Z.s * 1.4);
+        else if (e.key === "-") zto(Z.s / 1.4);
+        else if (e.key === "0") zfit();
+        else if (e.key === "ArrowRight" || e.key === "PageDown") { if (Z.p < N - 1) zload(Z.p + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { if (Z.p > 0) zload(Z.p - 1); }
+        else if (e.key !== "Tab") return;
+        if (e.key !== "Tab") e.preventDefault();
+        return;
+      }
+      if (document.activeElement && document.activeElement.tagName === "SELECT") return;
+      if (e.key === "z" || e.key === "Z") { zopen(); return; }
+      if (e.key === "ArrowRight" || e.key === "PageDown") book.flipNext();
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") book.flipPrev();
+      else if (e.key === "Home") { book.turnToPage(0); upd(); }
+      else if (e.key === "End") { book.turnToPage(N - 1); upd(); }
+    });
+    document.getElementById("fs").onclick = function () {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    };
+  }
+  /* Kirja rakennetaan vasta, kun salasana on annettu (piilotettu elementti ei saa kokoa). */
+  if (window.amIsUnlocked && window.amIsUnlocked()) document.addEventListener("DOMContentLoaded", start);
+  else document.addEventListener("am-unlocked", start, { once: true });
+})();
+</script>
+</body>
+</html>
